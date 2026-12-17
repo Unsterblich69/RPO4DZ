@@ -7,8 +7,130 @@ int main()
 {
 	_setmode(_fileno(stdin), _O_U16TEXT);
 	_setmode(_fileno(stdout), _O_U16TEXT);
-	
+
 	int choose = 0;
+
+	while (true)
+	{
+		std::wcout << L"Введите номер задания от 1 до 3:\n";
+		std::wcin >> choose;
+		system("cls");
+		if (choose == 1)
+		{
+			std::wstring number;
+
+			std::wcout << L"Введите 6 значное число:";
+			std::wcin >> number;
+
+			if (number.length() != 6)
+			{
+				std::wcout << L"Ошибка. Число должно быть шестизначным!\n";
+				return 0;
+			}
+
+			for (int i = 0; i < 6; i++)
+			{
+				if (number[i] < L'0' || number[i] > L'9')
+				{
+					std::wcout << L"Ошибка. Введите только цифры!\n";
+					return 0;
+				}
+			}
+
+			int a1 = number[0] - '0';
+			int a2 = number[1] - '0';
+			int a3 = number[2] - '0';
+			int a4 = number[3] - '0';
+			int a5 = number[4] - '0';
+			int a6 = number[5] - '0';
+
+			int sum1 = a1 + a2 + a3;
+			int sum2 = a4 + a5 + a6;
+
+			if (sum1 == sum2)
+			{
+				system("cls");
+				std::wcout << L"Число: " << number << L" счастливое!\n";
+				std::wcout << L"Сумма первых 3 чисел: " << sum1 << L"\n";
+				std::wcout << L"Сумма вторых 3 чисел: " << sum2 << L"\n";
+			}
+			else
+			{
+				system("cls");
+				std::wcout << L"Число: " << number << L" не счастливое\n";
+				std::wcout << L"Сумма первых 3 чисел: " << sum1 << L"\n";
+				std::wcout << L"Сумма вторых 3 чисел: " << sum2 << L"\n";
+			}
+		}
+		
+		if (choose == 2)
+		{
+			std::wstring number;
+
+			std::wcout << L"Введите 4 значное число:";
+			std::wcin >> number;
+
+			if (number.length() != 4)
+			{
+				std::wcout << L"Ошибка. Число должно быть четырехзначным!\n";
+				return 0;
+			}
+
+			for (int i = 0; i < 4; i++)
+			{
+				if (number[i] < L'0' || number[i] > L'9')
+				{
+					std::wcout << L"Ошибка. Введите только цифры!\n";
+					return 0;
+				}
+			}
+
+			char temp;
+
+			temp = number[0];
+			number[0] = number[1];
+			number[1] = temp;
+
+			temp = number[2];
+			number[2] = number[3];
+			number[3] = temp;
+
+			std::wcout << L"Результат: " << number << L"\n";
+		}
+
+		if (choose == 3)
+		{
+			int numbers[7]; 
+
+			std::wcout << L"Введите 7 целых чисел:" << L"\n";
+			for (int i = 0; i < 7; i++) {
+				std::wcout << L"Число " << (i + 1) << L": ";
+				std::wcin >> numbers[i];
+			}
+
+			int max = numbers[0];
+
+			for (int i = 1; i < 7; i++) {
+				if (numbers[i] > max) {
+					max = numbers[i];
+				}
+			}
+
+			std::wcout << L"Максимальное число: " << max << L"\n";
+		}
+		
+
+
+
+	}
+
+
+
+	return 0;
+}
+
+
+/*int choose = 0;
 	while (true)
 	{
 		std::wcout << L"Введите номер задания от 1 до 3:\n";
@@ -83,8 +205,4 @@ int main()
 			Sleep(1500);
 			system("cls");
 		}
-	}
-	return 0;
-}
-
-
+	}*/
